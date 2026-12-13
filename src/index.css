@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-maroon: #800020;
+    --color-maroon-deep: #5a0016;
+    --color-gold: #c69b45;
+    --color-gold-light: #e5c983;
+    --color-gold-dark: #967028;
+    --color-ivory: #fff5e6;
+    --color-cream: #f8ebd5;
+    --color-green: #315b38;
+    --color-ink: #3b171d;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #fff5e6;
+    color: #3b171d;
+    font-family: 'Noto Serif Gujarati', 'Rasa', 'Plus Jakarta Sans', serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Font utility classes */
+.font-gujarati {
+  font-family: 'Noto Serif Gujarati', 'Rasa', serif;
+}
+
+.font-gujarati-display {
+  font-family: 'Rasa', 'Noto Serif Gujarati', serif;
+}
+
+.font-royal-serif {
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', 'Noto Serif Gujarati', sans-serif;
+}
+
+/* Handmade warm ivory paper texture & subtle floral damask feel */
+.bg-royal-parchment {
+  background-color: #fff5e6;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(198, 155, 69, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(128, 0, 32, 0.06) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.bg-soft-cream-textured {
+  background-color: #f8ebd5;
+  background-image:
+    radial-gradient(circle at 50% 30%, rgba(255, 245, 230, 0.75) 0%, rgba(248, 235, 213, 0.95) 75%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Subtle gold foil text effect */
+.text-gold-foil {
+  background: linear-gradient(135deg, #9a7022 0%, #c69b45 35%, #e6c97a 55%, #b58833 80%, #8f661d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ornate double gold invitation frame */
+.royal-double-frame {
+  box-shadow:
+    inset 0 0 0 1px rgba(198, 155, 69, 0.55),
+    inset 0 0 0 6px #fff5e6,
+    inset 0 0 0 7.5px rgba(198, 155, 69, 0.38),
+    0 20px 55px -20px rgba(90, 0, 22, 0.16);
+}
+
+/* Gentle swaying animation for hanging marigold torans & garlands */
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: gentle-sway 5.5s ease-in-out infinite;
+}
+
+.animate-sway-delayed {
+  transform-origin: top center;
+  animation: gentle-sway 6.2s ease-in-out 1.1s infinite;
+}
+
+/* Subtle shimmer sweep for primary royal CTA */
+@keyframes gold-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  50%, 100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.btn-gold-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 245, 230, 0.35), transparent);
+  animation: gold-sheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Blend artwork smoothly on warm ivory / soft cream backgrounds */
+.blend-artwork-ivory {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 62%, transparent 98%);
+  mask-image: radial-gradient(circle at 50% 50%, black 62%, transparent 98%);
+}
+
+.blend-artwork-cream {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 70%, transparent 99%);
+  mask-image: radial-gradient(ellipse at 50% 50%, black 70%, transparent 99%);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8ebd5;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 155, 69, 0.55);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #800020;
+}
